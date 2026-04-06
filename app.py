@@ -145,9 +145,10 @@ if run:
         metadata = generate_metadata()
         engine = RLMEngine()
 
-        with st.spinner("Generating code, validating, executing, and running tests…"):
+        with st.status("Executing task in sandbox...", expanded=True) as status:
             with dspy.context(lm=build_dspy_lm()):
-                result = engine.execute(task.strip(), str(metadata))
+                result = engine.execute(task.strip(), str(metadata), status_logger=status.write)
+            status.update(label="Process complete!", state="complete", expanded=False)
 
         tab_results, tab_pipeline, tab_policy = st.tabs(
             ["Results", "How it ran", "Model policy"]

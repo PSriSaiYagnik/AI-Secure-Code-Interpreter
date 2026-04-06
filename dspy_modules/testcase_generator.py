@@ -23,7 +23,9 @@ class TestCaseGenerator(dspy.Signature):
     task: str = dspy.InputField()
     code: str = dspy.InputField()
 
-    test_cases: str = dspy.OutputField()
+    test_cases: str = dspy.OutputField(
+        desc="Runnable Python code containing test_* functions resolving the task."
+    )
 
 
 class TestCaseModule:
@@ -36,4 +38,4 @@ class TestCaseModule:
             code=code,
             lm=build_dspy_lm(),
         )
-        return result.test_cases
+        return str(result.test_cases or "").strip()

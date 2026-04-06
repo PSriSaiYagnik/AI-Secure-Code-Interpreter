@@ -18,7 +18,19 @@ def _ensure_dotenv() -> None:
 def build_dspy_lm() -> dspy.LM:
     """Create an LM for this request/thread (Streamlit may use different script-runner threads)."""
     _ensure_dotenv()
-    model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+    
+    # Sarvam AI exposes an OpenAI-compatible endpoint.
+    # Litellm requires the 'openai/' prefix to route the request using the OpenAI provider plugin.
+    model = os.getenv("OPENAI_MODEL", "sarvam-105b")
     if "/" not in model:
         model = f"openai/{model}"
-    return dspy.LM(model, temperature=0.2)
+        
+    api_base = os.getenv("OPENAI_BASE_URL", "https://api.sarvam.ai/v1")
+    api_key = os.getenv("OPENAI_API_KEY", "")
+
+    return dspy.LM(
+        model,
+        api_base=api_base,
+        api_key=api_key,
+        temperature=0.2
+    )

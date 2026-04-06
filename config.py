@@ -98,4 +98,5 @@ BLOCKED_PATTERNS = [
     "subprocess",
     "open(",
     "__import__",
+    "input(",
 ]

@@ -70,6 +70,8 @@ def _hint_for_pattern(pattern: str) -> str:
         return "File and stream I/O is not allowed in this sandbox. Keep logic in-memory only."
     if pattern == "__import__":
         return "Dynamic imports are not allowed. Use only allowlisted static imports."
+    if pattern == "input(":
+        return "Interactive input() is not allowed. Hardcode your arguments or examples instead of prompting the user."
     return "Remove this construct or ask for a version that complies with the policy."
 
 
